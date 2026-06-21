@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Encurtador particular</title>
+    <meta name="description" content="Encurtador de links particular para GitHub Pages.">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">GitHub Pages</p>
+          <h1 id="title">Encurtador particular</h1>
+          <p class="subtitle">Crie codigos curtos, mantenha seus links em um arquivo JSON e publique tudo como um site estatico.</p>
+        </div>
+        <a class="ghost" href="./links.json" target="_blank" rel="noreferrer">Ver links</a>
+      </section>
+
+      <section id="redirectCard" class="panel hidden" aria-live="polite">
+        <p class="eyebrow">Redirecionando</p>
+        <h2 id="redirectTitle">Preparando seu link...</h2>
+        <p id="redirectMessage" class="muted">Aguarde um instante.</p>
+        <a id="manualLink" class="primary hidden" href="#">Abrir manualmente</a>
+      </section>
+
+      <section id="adminCard" class="grid">
+        <form class="panel" id="linkForm">
+          <div class="section-title">
+            <h2>Novo link</h2>
+            <button class="icon-button" type="button" id="randomCode" title="Gerar codigo">
+              <span aria-hidden="true">↻</span>
+            </button>
+          </div>
+
+          <label for="longUrl">URL original</label>
+          <input id="longUrl" name="longUrl" type="url" placeholder="https://exemplo.com/pagina-grande" required>
+
+          <label for="code">Codigo curto</label>
+          <input id="code" name="code" type="text" placeholder="promo" pattern="[a-zA-Z0-9_-]{3,32}" autocomplete="off">
+
+          <button class="primary" type="submit">Gerar entrada</button>
+        </form>
+
+        <section class="panel">
+          <div class="section-title">
+            <h2>links.json</h2>
+            <button class="ghost small" type="button" id="downloadJson">Baixar</button>
+          </div>
+          <textarea id="jsonOutput" spellcheck="false" aria-label="JSON atualizado"></textarea>
+          <div class="actions">
+            <button class="ghost small" type="button" id="copyJson">Copiar JSON</button>
+            <button class="ghost small" type="button" id="copyUrl">Copiar link curto</button>
+          </div>
+          <p id="status" class="muted">Carregando links existentes...</p>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="section-title">
+          <h2>Links cadastrados</h2>
+          <span id="count" class="badge">0</span>
+        </div>
+        <div id="linksList" class="list"></div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
